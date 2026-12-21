@@ -1,4 +1,4 @@
-# jedno słowo/hasło na linijkę · max 56 znaków (tyle mieści ramka w /etc/issue) · puste i # pomijane
+# one word/phrase per line · max 56 chars (fits the /etc/issue box) · empty lines and # are skipped
 BAGUETTE
 CHIMERA
 DRILL HAIR

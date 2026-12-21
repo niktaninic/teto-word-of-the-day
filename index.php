@@ -1,23 +1,23 @@
 <?php
-// Teto Word Of The Day – GET /api/v1/teto/ → {"Teto Word Of The Day!": "...", "date": "RRRR-MM-DD"}
-// słowo zależy tylko od daty (Europe/Warsaw), więc cały dzień jest to samo · lista w slowa.txt obok
-// ?date=RRRR-MM-DD – podgląd słowa na inny dzień
+// Teto Word Of The Day – GET /api/v1/teto/ → {"Teto Word Of The Day!": "...", "date": "YYYY-MM-DD"}
+// the word depends only on the date (Europe/Warsaw), so it's the same all day · list in slowa.txt next to this file
+// ?date=YYYY-MM-DD – peek at the word for another day
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 header('Cache-Control: public, max-age=300');
 
 date_default_timezone_set('Europe/Warsaw');
-$dzien = date('Y-m-d');
-if (isset($_GET['date']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['date'])) $dzien = $_GET['date'];
+$day = date('Y-m-d');
+if (isset($_GET['date']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['date'])) $day = $_GET['date'];
 
-$slowa = [];
+$words = [];
 foreach (@file(__DIR__ . '/slowa.txt', FILE_IGNORE_NEW_LINES) ?: [] as $l) {
     $l = trim($l);
-    if ($l !== '' && $l[0] !== '#') $slowa[] = $l;
+    if ($l !== '' && $l[0] !== '#') $words[] = $l;
 }
-if (!$slowa) $slowa = ['TETO IS WATCHING YOU'];
+if (!$words) $words = ['TETO IS WATCHING YOU'];
 
-// stabilne „losowanie”: hash daty → indeks · kolejność dni nie idzie po kolei po liście
-$i = hexdec(substr(hash('sha256', 'teto:' . $dzien), 0, 8)) % count($slowa);
+// stable "random": hash of the date → index · days don't walk the list in order
+$i = hexdec(substr(hash('sha256', 'teto:' . $day), 0, 8)) % count($words);
 
-echo json_encode(['Teto Word Of The Day!' => $slowa[$i], 'date' => $dzien], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), "\n";
+echo json_encode(['Teto Word Of The Day!' => $words[$i], 'date' => $day], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), "\n";

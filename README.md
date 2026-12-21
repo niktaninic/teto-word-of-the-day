@@ -1,13 +1,14 @@
-# teto-api
+# teto-word-of-the-day
 
 **Teto Word Of The Day** · https://nikt.cloud/api/v1/teto/
 
 ```
 $ curl -s https://nikt.cloud/api/v1/teto/
-{"Teto Word Of The Day!":"BAGUETTE","date":"2026-12-21"}
+{"Teto Word Of The Day!":"BGP IS JUST GOSSIP","date":"2026-12-21"}
 ```
 
-* słowo zależy tylko od daty (Europe/Warsaw) · cały dzień to samo · `?date=2027-04-01` pokaże inny dzień
-* lista w `slowa.txt` · jedno na linijkę · max 56 znaków bo tyle mieści ramka w `/etc/issue` na i7
-* czyta to `teto-issue.sh` na i7 (crontab roota o północy) i wrzuca w baner konsoli
-* zwykły plik php na CT 116 (strony) · bez bazy, bez dockera, bez niczego
+* the word depends only on the date (Europe/Warsaw), so it stays the same all day
+* `?date=2027-04-01` shows the word for another day
+* words live in `slowa.txt`, one per line, max 56 chars (that's what fits in the `/etc/issue` box on my server)
+* a cron job at midnight pulls it and puts it in the console banner
+* just a single php file, no database, no docker, no nothing
