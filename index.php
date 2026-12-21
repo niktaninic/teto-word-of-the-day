@@ -1,6 +1,6 @@
 <?php
 // Teto Word Of The Day – GET /api/v1/teto/ → {"Teto Word Of The Day!": "...", "date": "YYYY-MM-DD"}
-// the word depends only on the date (Europe/Warsaw), so it's the same all day · list in slowa.txt next to this file
+// the word depends only on the date (Europe/Warsaw), so it's the same all day · list in words.txt next to this file
 // ?date=YYYY-MM-DD – peek at the word for another day
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
@@ -11,7 +11,7 @@ $day = date('Y-m-d');
 if (isset($_GET['date']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['date'])) $day = $_GET['date'];
 
 $words = [];
-foreach (@file(__DIR__ . '/slowa.txt', FILE_IGNORE_NEW_LINES) ?: [] as $l) {
+foreach (@file(__DIR__ . '/words.txt', FILE_IGNORE_NEW_LINES) ?: [] as $l) {
     $l = trim($l);
     if ($l !== '' && $l[0] !== '#') $words[] = $l;
 }
